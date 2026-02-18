@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  /* Apple System Colors */
+  --color-apple-blue: #007AFF;
+  --color-apple-blue-hover: #0056CC;
+  --color-apple-green: #34C759;
+  --color-apple-green-light: #30D158;
+  --color-apple-red: #FF3B30;
+  --color-apple-red-light: #FF6961;
+  --color-apple-orange: #FF9500;
+  --color-apple-yellow: #FFCC00;
+  --color-apple-teal: #5AC8FA;
+  --color-apple-pink: #FF2D55;
+  --color-apple-purple: #AF52DE;
+  --color-apple-indigo: #5856D6;
+
+  /* Backgrounds */
+  --color-bg-primary: #F2F2F7;
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-hover: #F9F9FB;
+  --color-bg-elevated: rgba(255, 255, 255, 0.72);
+  --color-bg-input: #F2F2F7;
+
+  /* Text */
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #8E8E93;
+  --color-text-tertiary: #AEAEB2;
+  --color-text-quaternary: #C7C7CC;
+
+  /* Separators */
+  --color-separator: rgba(60, 60, 67, 0.12);
+  --color-separator-light: rgba(60, 60, 67, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  background-color: #F2F2F7;
+  color: #1C1C1E;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* iOS-style input reset */
+input, textarea, select {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Hide scrollbar but keep scroll */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========== CARD SYSTEM ========== */
+.card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+              0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06),
+              0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.card-static {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+              0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ========== INPUT SYSTEM ========== */
+.input-apple {
+  background: #F2F2F7;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 17px;
+  color: #1C1C1E;
+  width: 100%;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-apple:focus {
+  background: #FFFFFF;
+  border-color: #007AFF;
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.12);
+}
+
+.input-apple::placeholder {
+  color: #AEAEB2;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8E8E93;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ========== BUTTON SYSTEM ========== */
+.btn-primary {
+  background: #007AFF;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 16px 32px;
+  font-size: 17px;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  background: #0056CC;
+  transform: scale(0.98);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary {
+  background: rgba(0, 122, 255, 0.1);
+  color: #007AFF;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 122, 255, 0.16);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-card {
+  animation: cardAppear 0.4s ease forwards;
+}
+
+.animate-fade {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-scale {
+  animation: scaleIn 0.3s ease forwards;
+}
+
+/* Staggered delays for lists */
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.10s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.20s; opacity: 0; }
+.stagger-5 { animation-delay: 0.25s; opacity: 0; }
+
+/* ========== PERCENT BAR ========== */
+.percent-bar-track {
+  background: #F2F2F7;
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.percent-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.percent-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.5px;
+}
+
+/* ========== DESKTOP FRAME ========== */
+@media (min-width: 500px) {
+  body {
+    background: #E5E5EA;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 0;
+  }
+
+  #root {
+    max-width: 430px;
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    min-height: calc(100dvh - 40px);
+    overflow: hidden;
+    background: #F2F2F7;
+  }
+}
